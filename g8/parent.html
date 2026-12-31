@@ -18,6 +18,7 @@ input,textarea,select{background:var(--bg);border:1.5px solid var(--line);border
 .mut{color:var(--mut)}.small{font-size:14px}.red{color:var(--red)}.ok{color:var(--ok)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<nav class="gnav" aria-label="사이트 메뉴"><div class="in"><a class="br" href="../">Writing 20</a><a href="../">홈</a><a href="../g8/">아이 수업</a><a href="../test/">레벨테스트</a><a href="../g8/parent.html" aria-current=page>부모 리포트</a><a href="../g8/guide.html">수업 내용</a><a href="../how/">사용방법</a></div></nav>
 <style>
 .top{background:var(--blue);color:#fff}.top .in{padding-block:14px 0}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.bar b{font-size:19px}
@@ -53,6 +54,7 @@ section.note{margin-bottom:28px}
 #warn:not(:empty){background:var(--red);color:var(--bg);padding:10px 0}
 </style>
 <style>
+.bar nav button{white-space:nowrap;word-break:keep-all}@media(max-width:480px){.bar nav{gap:0;margin-inline:-8px}.bar nav button{padding-inline:9px;font-size:15px}}.gnav{display:block;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.gnav .in{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}.gnav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:12px 11px;border-bottom:3px solid transparent}.gnav a[aria-current]{border-color:var(--red);font-weight:700}.gnav a:hover{color:var(--link)}.gnav .br{font-weight:700;font-size:18px;padding-left:0}.lesson .gnav{display:none}
 .ccode{font-size:24px;letter-spacing:.02em}.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 14px;margin:12px 0 18px}.ticks span{padding:7px 10px;background:var(--tint);color:var(--mut);border-radius:4px;line-height:1.35}.ticks span::before{content:"○ "}.ticks .met{background:var(--blue);color:#fff}.ticks .met::before{content:"● "}.ticks .met .ok{color:#fff;text-decoration:underline}.note .ticks span:not(.met){background:var(--bg)}
 a.home{color:#fff;text-decoration:none}nav a,.cta{color:#fff}nav{align-items:center;gap:16px}nav a{font-size:15px}
 .cta{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:18px;padding:12px 24px;border-radius:6px;text-decoration:none;min-height:44px}
@@ -60,7 +62,7 @@ a.home{color:#fff;text-decoration:none}nav a,.cta{color:#fff}nav{align-items:cen
 .yt{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center;text-decoration:none;color:var(--ink);background:var(--tint);border-radius:6px;padding:12px}.yt img{width:100%;border-radius:4px;display:block}
 .stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;margin-top:36px}.stairs a,.stairs div{background:var(--deep);color:#fff;padding:18px 16px;text-decoration:none;border-radius:6px 6px 0 0;line-height:1.35;font-size:14px}.stairs b{display:block;font-size:clamp(48px,11vw,104px);line-height:1}.stairs .g6{min-height:170px}.stairs .g7{min-height:220px}.stairs .g8{min-height:280px;background:#fff;color:var(--blue)}
 @media(max-width:560px){.yt{grid-template-columns:minmax(0,1fr)}.stairs a,.stairs div{padding:14px 10px;font-size:13px}}
-</style><header class="top"><div class="in"><div class="bar"><a class="home" href="../"><b>Writing 20</b> Grade 8</a><nav></nav></div><div id="hero"></div></div></header>
+</style><header class="top"><div class="in"><div class="bar"><b>Grade 8</b><nav></nav></div><div id="hero"></div></div></header>
 <div id="warn" role="status"></div>
 <main class="in" id="app"><p>Loading…</p></main>
 <script>
@@ -287,7 +289,7 @@ const clock=()=>`${Math.floor(cur.secs/60)}:${String(cur.secs%60).padStart(2,'0'
 // Preview runs on made-up earlier sessions, so review screens have something to show; leave() puts the real ones back.
 function leave(){cur=null;preview=false;if(real){days=real;real=null}}
 function begin(n,pre,world){preview=!!pre;fixing=null;cur=!pre&&days[id(n)]?copy(days[id(n)]):make(n,world);pick=null;save(true);draw();scrollTo(0,0)}
-function draw(){if(!ready)return;$('nav').innerHTML=(KID?[['today','Today'],['fix','Mistakes'],['museum','Museum'],['book','Notebook']]:[['report','리포트'],['try','수업 미리보기']]).map(t=>`<button data-t="${t[0]}" aria-current="${tab===t[0]}">${t[1]}</button>`).join('');
+function draw(){if(!ready)return;document.body.classList.toggle('lesson',!!(cur&&!cur.done));$('.bar nav').innerHTML=(KID?[['today','Today'],['fix','Mistakes'],['museum','Museum'],['book','Notebook']]:[['report','리포트'],['try','수업 미리보기']]).map(t=>`<button data-t="${t[0]}" aria-current="${tab===t[0]}">${t[1]}</button>`).join('');
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(cur&&KID)save(true);fixing=null;flash='';if(!KID){leave();demo=false;err=''}tab=b.dataset.t;draw()});
  if(fixing!=null&&KID&&!(cur&&!cur.done)){hero.innerHTML='';app.innerHTML='<div id="body"></div>';return fixer($('#body'),fixing,()=>{fixing=null;flash='Saved. Your new version is in your report.';draw();scrollTo(0,0)})}
  if(tab==='book'){hero.innerHTML='';return book()}
@@ -455,7 +457,7 @@ function open(){ready=true;draw()}
 async function boot(){if(KID){try{days=JSON.parse(localStorage.getItem(KEY)||'{}');who=JSON.parse(localStorage.getItem(KEY+'-who')||'null');prize=localStorage.getItem(KEY+'p')||''}catch(e){}addEventListener('pagehide',()=>cur&&save(true));return open()}
  try{REP=JSON.parse(localStorage.getItem(RK)||'{}');const w=JSON.parse(localStorage.getItem(KEY+'-who')||'null'),d=JSON.parse(localStorage.getItem(KEY)||'{}');if(w&&Object.values(d).some(x=>x.done))REP[w.code]={nick:w.nick,days:Object.fromEntries(Object.entries(d).filter(([,x])=>x.done).map(([k,x])=>[k,clean(x)]))}}catch(e){}
  sel=Object.entries(REP).sort((a,b)=>String(b[1].at||'').localeCompare(String(a[1].at||'')))[0]?.[0]||'';
- const hash=async()=>{if(!/W20[zr]\./.test(location.hash))return;err=await take(location.hash);history.replaceState(null,'',location.pathname);if(ready){tab='report';leave();draw()}};await hash();addEventListener('hashchange',hash);open()}
+ const hash=async()=>{if(!/W20[zr]\./.test(location.hash))return;err=await take(location.hash);history.replaceState(null,'',location.pathname);if(ready){tab='report';leave();draw()}};if(location.hash==='#example')demo=true;await hash();addEventListener('hashchange',hash);open()}
 boot();
 }
 </script></body></html>
