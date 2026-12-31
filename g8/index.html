@@ -495,7 +495,7 @@ const report=()=>{},tryout=()=>{},past=()=>({});
 function open(){ready=true;draw()}
 async function boot(){if(KID){try{days=JSON.parse(localStorage.getItem(KEY)||'{}');who=JSON.parse(localStorage.getItem(KEY+'-who')||'null');prize=localStorage.getItem(KEY+'p')||''}catch(e){}
   const guest=new URLSearchParams(location.search).has('try');
-  if(!auth()){if(who?.cloud||!(guest||who))return toLogin();if(!who){who={code:'',nick:'Guest'};localWho()}return open()}
+  if(!auth()){if(guest&&who?.cloud&&/[A-Z]/.test(who.code)){who={...who,cloud:false};localWho()}if(who?.cloud||!(guest||who))return toLogin();if(!who){who={code:'',nick:'Guest'};localWho()}return open()}
   addEventListener('pagehide',()=>{if(cur)save(true);if(who?.cloud&&unsent().length)push(true)});addEventListener('online',()=>push());
   try{const a=await Promise.race([rpc('w20_me',{}),new Promise((_,n)=>setTimeout(()=>n(new Error('slow')),6000))]);kids=a.children;if(who?.cloud&&!kids.some(k=>k.code===who.code))forget();
    if(who?.cloud)seat(who.code);else if(kids.length===1)seat(kids[0].code);else if(who){const e=kids.find(k=>!Object.keys(k.days).length);if(e)seat(e.code)}}
