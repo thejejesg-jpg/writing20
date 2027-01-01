@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing level test</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1430);--ink:light-dark(#151a3a,#eef0ff);--soft:light-dark(#eef1ff,#1c2350);--line:light-dark(#b9c2f2,#47529a);--blue:light-dark(#2340d8,#2b46d6);--link:light-dark(#2340d8,#aebbff);--y:#ffc82e;--mut:light-dark(#4b5378,#b8bfe6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 14px}h2{font-size:26px;line-height:1.2;margin:0 0 12px}h3{font-size:19px;margin:28px 0 8px}p{margin:0 0 12px}
+.w{max-width:720px;margin:0 auto;padding:28px 18px 64px}
+button{font:inherit;font-weight:700;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--link)}button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button.go{background:var(--y);border-color:var(--y);color:#151a3a}button:disabled{opacity:.45;cursor:default}
+a{color:var(--link)}
+#start{min-height:100%;background:var(--blue);color:#fff;display:flex;flex-direction:column}
+#start .w{width:100%;padding-bottom:8px}#start ul{padding-left:20px;margin:0 0 22px}
+#start .go:focus-visible{outline-color:#fff}#start .plain{background:none;color:#fff;border-color:#aebbff}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#start svg{display:block;overflow:visible;width:100%;margin-top:auto}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:10px 0 30px}.bar i{display:block;height:100%;background:var(--y);width:0}
+#q{font-size:22px;line-height:1.4;font-weight:700;margin-bottom:18px}
+#opts{display:grid;gap:12px;margin-bottom:26px}
+#opts button{display:flex;gap:14px;text-align:left;font-weight:400;font-size:18px;padding:14px 16px;align-items:baseline}
+#opts button b{color:var(--link)}#opts button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}#opts button[aria-pressed=true] b{color:#fff}
+#opts .idk{color:var(--mut);border-style:dashed}
+.mut{color:var(--mut);font-size:15px}
+.lv{background:var(--blue);color:#fff;border-radius:14px;padding:20px 22px;margin:0 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lv strong{display:block;font-size:34px;line-height:1.15}
+.set{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:12px;align-items:center;margin:8px 0}.set .bar{margin:0;height:16px;border-radius:4px}
+.miss{list-style:none;padding:0;margin:0}.miss li{border-top:1px solid var(--line);padding:12px 0}.miss p{margin:2px 0}
+.box{background:var(--soft);border-radius:12px;padding:16px 18px;margin:12px 0}
+@media(max-width:480px){.lv{grid-template-columns:1fr}.set{grid-template-columns:96px minmax(0,1fr) 48px;font-size:15px}}
+</style></head><body>
+
+<section id="start"><div class="w">
+<h1>Writing level test</h1>
+<p>This test finds a good place for you to start. It is not a school grade.</p>
+<ul><li>30 questions about grammar and words</li><li>Work alone, with no dictionary and no AI</li><li>If you don’t know, choose <b>I don’t know</b>. Please don’t guess.</li></ul>
+<div class="row"><button class="go" id="begin">Start the test</button><button class="plain" id="fresh" hidden>Start again from question 1</button></div>
+</div>
+<svg viewBox="0 0 720 210" role="img" aria-label="A yellow pencil writing a line in an exercise book" preserveAspectRatio="xMidYMax slice"><path d="M0 70H720V210H0z" fill="#fff"/><path d="M0 105H720M0 140H720M0 175H720" stroke="#b9c2f2" stroke-width="2"/><path d="M90 70V210" stroke="#ff7a7a" stroke-width="2"/><path d="M110 138c14-26 24-26 22-6s14 16 24-4 20-14 16 2 14 14 26-4 22-12 18 2 18 10 32-6 26-8 24 4 20 8 36-4 40 2 62-2" fill="none" stroke="#151a3a" stroke-width="4" stroke-linecap="round"/><g transform="translate(378 129) rotate(-33)"><path d="M0 0L44-20V20z" fill="#f3cfa0"/><path d="M0 0L15-7V7z" fill="#151a3a"/><path d="M44-20H250V-7H44z" fill="#ffe08a"/><path d="M44-7H250V7H44z" fill="#ffc82e"/><path d="M44 7H250V20H44z" fill="#e0a30c"/><path d="M250-20h22v40h-22z" fill="#c3c9e6"/><path d="M272-20h22q12 0 12 20t-12 20h-22z" fill="#ff7a7a"/></g></svg>
+</section>
+
+<section id="test" hidden><div class="w">
+<div class="mut" id="pos" aria-live="polite"></div><div class="bar"><i id="prog"></i></div>
+<div id="q"></div><div id="opts"></div>
+<div class="row"><button id="back">Back</button><button class="go" id="next">Next</button></div>
+</div></section>
+
+<section id="done" hidden><div class="w">
+<h1 id="dh">Well done!</h1>
+<div class="lv"><div>Practice (grammar, words)<strong id="pl"></strong></div></div>
+<p id="dmsg"></p>
+<div id="sets"></div>
+<div class="box"><p id="saved" role="status" style="margin:0"></p><div class="row" style="margin-top:12px"><button class="go" id="resend" hidden>Send again</button><button id="copy">Copy my result</button></div></div>
+<h3>Questions to look at again</h3><ul class="miss" id="miss"></ul>
+</div></section>
+
+<script>
+{
+const Q=[
+["Which is a full sentence?","Because the bus was late.","The bus was late because of the rain.","Running to the bus stop.",1,"It has a main idea that can stand alone."],
+["Yesterday we ___ to the museum.","go","gone","went",2,"Yesterday is in the past: go becomes went."],
+["My brother ___ basketball every weekend.","plays","play","playing",0,"One person (he) needs plays."],
+["She saw ___ owl in the tree.","a","an","no word",1,"Use an before a vowel sound."],
+["There are many ___ in the library.","book","a book","books",2,"Many needs more than one: books."],
+["Which sentence is correct?","I was hungry, so I made a sandwich.","I was hungry, I made a sandwich.","I was hungry so, I made a sandwich.",0,"Put a comma before so, not after it."],
+["I gave two ___ for my answer.","habits","reasons","prizes",1,"A reason tells why."],
+["To **explain** something is to ___.","hide it","finish it","make it clear",2,"Explain means make it clear."],
+["If you practice every day, your writing will ___.","improve","prefer","borrow",0,"Improve means get better."],
+["An **opinion** is ___.","a fact that everyone can check","what someone thinks","a kind of question",1,"Other people can have a different opinion."],
+["The box of old photos ___ on the shelf.","are","were","is",2,"The main word is box, so use is."],
+["___ is important in a friendship.","Honesty","The honesty","An honesty",0,"For a general idea, use no article."],
+["Which sentence is correct?","Although it was late, but we kept playing.","Although it was late, we kept playing.","Although it was late. We kept playing.",1,"Use although or but, not both."],
+["When the bell rang, the students ___ their books and left.","close","are closing","closed",2,"Rang and left are past, so use closed."],
+["She is good ___ solving puzzles.","at","in","on",0,"We say good at."],
+["It may rain later, so you ___ take an umbrella, but you don’t have to.","must","should","cannot",1,"Should gives advice. Must means you have to."],
+["Which is the best **evidence** for “School should start later”?","I hate mornings.","Everyone knows it is true.","In one study, students slept longer when school started later.",2,"Evidence is a fact that helps show something is true."],
+["To **influence** someone is to ___.","change how they think or act","follow them home","forget about them",0,"Influence means change how someone thinks or acts."],
+["One ___ of cycling is that it is good for your health.","limit","benefit","damage",1,"A benefit is a good result."],
+["The two phones look the same. ___, one costs twice as much.","Therefore","For example","However",2,"However shows a difference."],
+["Which sentence is clear and correct?","Walking home, I felt the rain start to fall.","Walking home, the rain started to fall.","Walking home, my bag felt heavy.",0,"The person who was walking must come next: I."],
+["The writer is **not sure** what will happen. The new rule ___ lead to more arguments.","will","could","must",1,"Could shows that it is possible, not certain."],
+["Which sentence has a balanced list?","The leader was calm, fair, and listened well.","The leader was calm, fairly, and patient.","The leader was calm, fair, and patient.",2,"All three words have the same form."],
+["Which sentence makes it clear **who won**?","Ben told Leo, “You have won.”","Ben told Leo that he had won.","When Ben met Leo, he was the winner.",0,"In the other two, he could be Ben or Leo."],
+["Which sentence is correct?","The city grew quickly, however, many people stayed poor.","The city grew quickly; however, many people stayed poor.","The city grew quickly however; many people stayed poor.",1,"Put a semicolon before however and a comma after it."],
+["Which sentence puts the focus on **the law**, not on the people who changed it?","Leaders changed the law in 1920.","They changed the law in 1920.","The law was changed in 1920.",2,"The law comes first in the sentence."],
+["Her main ___ was that the water was not safe. She used test results to support it.","claim","title","example",0,"A claim is an idea that you support with evidence."],
+["To **reveal** something is to ___.","repeat it","show something that was hidden","take it away",1,"Reveal means show something hidden."],
+["The captain worked hard to ___ order on the ship.","remain","contain","maintain",2,"Maintain means keep something the same."],
+["The mistake had serious ___. Two people lost their jobs.","consequences","opinions","influences",0,"A consequence is a result, often a bad one."]];
+const $=i=>document.getElementById(i),KEY="leveltest-public-v1",API="https://qlzdyrgmtxjzdlhibqhp.supabase.co/rest/v1/rpc/level_test_submit",APIKEY="sb_publishable_pmZG5qHHcY_Ye8vXfn_9PQ_Nay0aRO0";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const blank=()=>({id:"",view:"start",i:0,a:Array(30).fill(null),sent:false});
+let S=blank();
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+function grade(a){const n=[0,1,2].map(s=>Q.slice(s*10,s*10+10).filter((q,k)=>a[s*10+k]===q[4]).length);return{n,level:n[0]<8?1:n[1]<8?2:3}}
+function show(v){S.view=v;for(const x of["start","test","done"])$(x).hidden=x!==v;scrollTo(0,0);keep()}
+function drawStart(){const on=S.a.some(x=>x!==null);$("begin").textContent=S.id&&S.a.every(x=>x!==null)?"See your result":on?"Continue the test":"Start the test";$("fresh").hidden=!on;show("start")}
+function drawQ(){const q=Q[S.i];$("pos").textContent=`Question ${S.i+1} of 30`;$("prog").style.width=(S.i+1)/.3+"%";$("q").innerHTML=fmt(q[0]);
+ $("opts").innerHTML=[0,1,2].map(k=>`<button data-k="${k}" aria-pressed="${S.a[S.i]===k}"><b>${"abc"[k]}</b><span>${fmt(q[k+1])}</span></button>`).join("")+`<button class="idk" data-k="-1" aria-pressed="${S.a[S.i]===-1}"><span>I don’t know</span></button>`;
+ $("next").disabled=S.a[S.i]===null;$("next").textContent=S.i===29?"Finish":"Next";keep()}
+function pick(k){S.a[S.i]=k;for(const b of $("opts").children)b.setAttribute("aria-pressed",+b.dataset.k===k);$("next").disabled=false;keep()}
+function next(){if(S.a[S.i]===null)return;if(S.i<29){S.i++;drawQ()}else{if(!S.id)S.id=crypto.randomUUID();S.sent=false;drawDone();send()}}
+async function send(){const st=$("saved"),id=S.id;if(S.sent){st.textContent="Your result is saved. You can close this page.";return}
+ $("resend").hidden=true;st.textContent="Saving your result…";
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000),x=await fetch(API,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",apikey:APIKEY},body:JSON.stringify({p_id:id,p_answers:S.a})});clearTimeout(t);if(!x.ok)throw 0;if(S.id!==id)return;S.sent=true;keep();st.textContent="Your result is saved. You can close this page."}
+ catch{st.textContent="Your result is not saved yet. Check the internet and press Send again.";$("resend").hidden=false}}
+function drawDone(){const g=grade(S.a);$("pl").textContent="Level "+g.level;
+ $("dmsg").textContent="This is your starting point. You will move up when you are ready.";
+ $("sets").innerHTML=["Set 1","Set 2","Set 3"].map((t,s)=>`<div class="set"><span>${t}</span><div class="bar"><i style="width:${g.n[s]*10}%"></i></div><b>${g.n[s]}/10</b></div>`).join("");
+ const m=Q.map((q,i)=>[q,i]).filter(([q,i])=>S.a[i]!==q[4]);
+ $("miss").innerHTML=m.length?m.map(([q,i])=>`<li><p>${i+1}. ${fmt(q[0])}</p><p><b>Answer: ${fmt(q[q[4]+1])}</b></p><p class="mut">${esc(q[5])}</p></li>`).join(""):"<li>None. Every answer is correct.</li>";
+ show("done")}
+$("begin").onclick=()=>{if(S.id&&S.a.every(x=>x!==null)){drawDone();send()}else{drawQ();show("test")}};
+$("fresh").onclick=()=>{S=blank();drawQ();show("test")};
+$("opts").onclick=e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.k)};
+$("next").onclick=next;$("back").onclick=()=>{if(S.i){S.i--;drawQ()}else drawStart()};
+addEventListener("keydown",e=>{if(S.view==="test"&&"abc".includes(e.key)&&!e.metaKey&&!e.ctrlKey&&e.key)pick("abc".indexOf(e.key));else if(S.view==="test"&&e.key==="Enter"&&e.target.tagName!=="BUTTON"){e.preventDefault();next()}});
+$("resend").onclick=send;
+$("copy").onclick=async()=>{const g=grade(S.a),t=`Level test\nAnswers: ${S.a.map((x,i)=>i+1+(x<0||x===null?"?":"abc"[x])).join(" ")}\nSets: ${g.n.join("/")} Practice level ${g.level}`;try{await navigator.clipboard.writeText(t);$("copy").textContent="Copied"}catch{$("copy").textContent="Could not copy"}};
+let o;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(o&&Array.isArray(o.a)&&o.a.length===30)S={...blank(),...o};
+if(S.view==="test"){drawQ();show("test")}else if(S.view==="done"){drawDone();send()}else drawStart();
+}
+</script></body></html>
